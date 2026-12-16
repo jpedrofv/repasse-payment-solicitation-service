@@ -1,0 +1,22 @@
+name: repasse-payment-solicitation-service
+
+services:
+  payment-solicitation-service:
+    build: .
+    environment:
+      PORT: 3003
+      # O RabbitMQ sobe junto com o repasse-payments-service.
+      RABBITMQ_URL: amqp://repasse:repasse@rabbitmq:5672
+    ports:
+      - "127.0.0.1:3003:3003"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3003/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+# Rede compartilhada com os outros repositórios do Repasse.
+networks:
+  default:
+    name: repasse
+    external: true
